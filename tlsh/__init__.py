@@ -29,8 +29,6 @@ Can try to change the EFF_BUCKETS to a higher (256) or lower value (64/32), depe
 
 import math
 
-import typer
-
 # NOTE: This array is hard coded directly into the C++ module. While users could probably
 #       provide their own ``V_TABLE``, this is required for users to get the same result.
 
