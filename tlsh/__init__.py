@@ -262,13 +262,11 @@ class Tlsh(object):
         byte |= ((i & 0x0F) << 4) & 0xF0
         return byte
 
-    def update(self, data: str, length=None):
+    def update(self, data: bytes, length=None):
         # length may not be None, if we want to override.
         data_length = length if length is not None else len(data)
-        data_array = [ord(data[i]) for i in range(data_length)]
-        if any(map(lambda code: code >= 255, data_array)):
-            raise ValueError
-        elif data_length != len(data):
+        data_array = data
+        if data_length != len(data_array):
             raise ValueError
 
         j = self.data_len % RNG_SIZE  # [0, siding window size)
